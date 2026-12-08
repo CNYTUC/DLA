@@ -1,10 +1,6 @@
+
 import streamlit as st
 import global_kaynaklar.fonksiyonlar.guvenlik as guvenlik
-
-# Güvenlik kontrolü
-guvenlik.giris_zorunlu()
-# Çıkış butonu
-guvenlik.cikis_butonu()
 
 
 # SAYFA GENEL YAPISI
@@ -16,24 +12,59 @@ st.set_page_config(
 )
 
 
-# NAVIGASYON
+# KULLANICI GİRİŞ VE ÇIKIŞ SAYFALARI
 # ===================================================================================
-pages = {
+login = st.Page(
+    guvenlik.giris_zorunlu,
+    title="Login",
+    icon=":material/login:"
+)
 
-    "MAIN": [
-        st.Page("v1/main.py", title="Main", icon="🏠"),
-        #st.Page("", title="try", icon="🧪"),
+logout = st.Page(
+    guvenlik.cikis_yap,
+    title="Logout",
+    icon=":material/logout:"
+)
 
-    ],
-    "DLA SINAVLARI": [
-        # st.Page("ingilizce/general.py", title="General Test", icon="🎤"),
-    ],
-    "DLA EDİTÖRLERİ": [
-        st.Page("v1/sayfalar/dla_editor.py", title="Kategori Editörü", icon="📚"),
-        # st.Page("pages/dla_2_sorular/dla_soru_editor.py", title="Soru Editörü", icon="📝"),
-    ],
-}
 
+# NAVİGASYON
+# ===================================================================================
+if guvenlik.giris_yapildi_mi():
+
+    pages = {
+
+        "MAIN": [
+            st.Page("v1/main.py", title="Main", icon="🏠", default=True),
+            # st.Page("", title="try", icon="🧪"),
+        ],
+
+        "DLA EDİTÖRLERİ": [
+            st.Page("v1/sayfalar/dla_editor.py", title="Dla Editörü", icon="📚"),
+            # st.Page("pages/dla_2_sorular/dla_soru_editor.py", title="Soru Editörü", icon="📝"),
+        ],
+
+        "DLA SINAVLARI": [
+            # st.Page("ingilizce/general.py", title="General Test", icon="🎤"),
+        ],
+
+        "USER": [
+            logout,
+        ],
+    }
+
+else:
+
+    pages = {
+
+        "USER": [
+            login,
+        ],
+    }
+
+
+# NAVİGASYONU ÇALIŞTIR
+# ===================================================================================
 pg = st.navigation(pages, position="top")
 pg.run()
+
 # ===================================================================================

@@ -1,20 +1,16 @@
-
 import streamlit as st
 import hmac
 
 
 def sifre_kontrol():
-
     if st.session_state.get("giris_yapildi", False):
+        st.success("Zaten giriş yaptınız.")
         return True
 
-    st.title("🔒 Uygulama Girişi")
+    st.title("🔒 Kullanıcı Girişi")
 
     with st.form("giris_formu", clear_on_submit=True):
-        sifre = st.text_input(
-            "Lütfen şifrenizi giriniz:",
-            type="password"
-        )
+        sifre = st.text_input("Şifre", type="password")
         giris = st.form_submit_button("Giriş Yap")
 
     if giris:
@@ -35,7 +31,10 @@ def giris_zorunlu():
         st.stop()
 
 
-def cikis_butonu():
-    if st.sidebar.button("🚪 Çıkış Yap"):
-        st.session_state["giris_yapildi"] = False
-        st.rerun()
+def cikis_yap():
+    st.session_state["giris_yapildi"] = False
+    st.rerun()
+
+
+def giris_yapildi_mi():
+    return st.session_state.get("giris_yapildi", False)
