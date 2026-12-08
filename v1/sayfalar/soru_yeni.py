@@ -1,23 +1,29 @@
+
+
 # KUTUPHANELER
 import streamlit as st
-import pandas as pd
+
+st.markdown("""
+    <style>
+    .st-key-renkli_kutu {
+        background-color: #f0f2f6;
+        padding: 20px;
+        border-radius: 10px;
+    }
+    </style>
+""", unsafe_allow_html=True)
 
 # SAYFALAR
 import v1.vt_yonetimi as c_vty
-import global_kaynaklar.fonksiyonlar.txt as c_txt
-import global_kaynaklar.fonksiyonlar.zaman as c_zaman
 
-# BAŞLIK
+# BAŞLIK --- ALT BAŞLIK BELİRLE
 # ============================================================================================
 st.header("YENİ SORU EDİTÖRÜ 🤠")
-
-# ALT BAŞLIK BELİRLE
-# ============================================================================================
 st.subheader(f"Yeni Soru Ekle ❓",divider="yellow")
 
 # DIŞ CONTAINER OLUSTUR
 # ============================================================================================
-with st.container(border=True,vertical_alignment="center",height="stretch"):
+with st.container(border=True,vertical_alignment="center",height="stretch", key="renkli_kutu"):
 
     # Ana kategori seçimi
     # ============================================================================================
@@ -32,3 +38,4 @@ with st.container(border=True,vertical_alignment="center",height="stretch"):
             horizontal=True,
             key="Yeni_Soru_Ana_Kategori_Radio",
         )
+
