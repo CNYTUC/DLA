@@ -1,6 +1,6 @@
 import streamlit as st
-import UTILS.text_utils as c_txt
-import UTILS.time_utils as c_time
+import Eski.UTILS.text_utils as c_txt
+import Eski.UTILS.time_utils as c_time
 
 st.title("🏠 Main")
 

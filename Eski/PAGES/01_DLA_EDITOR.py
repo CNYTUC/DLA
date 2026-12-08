@@ -1,10 +1,9 @@
 # KUTUPHANELER
 import streamlit as st
 import pandas as pd
-from io import BytesIO
 
-import UTILS.ara_module as am
-import UTILS.supabaseFonksiyon as SpFonk
+import Eski.UTILS.ara_module as am
+import Eski.UTILS.supabaseFonksiyon as SpFonk
 
 # BAŞLIK
 # ============================================================================================

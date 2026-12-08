@@ -1,13 +1,10 @@
 # KUTUPHANELER
 import streamlit as st
-import pandas as pd
-from io import BytesIO
 
 # UTILS import
-import UTILS.session_utils as SsnFonk
-import UTILS.supabaseFonksiyon as SpFonk
-import UTILS.text_utils as TxtFonk
-import UTILS.time_utils as TimeFonk
+import Eski.UTILS.supabaseFonksiyon as SpFonk
+import Eski.UTILS.text_utils as TxtFonk
+
 
 # YENİ SORU DÜZENLEME ALANINI DOLDUR
 #============================================================================================
