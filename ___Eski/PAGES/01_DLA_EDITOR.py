@@ -2,8 +2,8 @@
 import streamlit as st
 import pandas as pd
 
-import Eski.UTILS.ara_module as am
-import Eski.UTILS.supabaseFonksiyon as SpFonk
+import ___Eski.UTILS.ara_module as am
+import ___Eski.UTILS.supabaseFonksiyon as SpFonk
 
 # BAŞLIK
 # ============================================================================================

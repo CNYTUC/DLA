@@ -24,7 +24,7 @@ if st.session_state.get("last_filter") != current_filter:
 
 if st.button("Load Questions", key="load_questions_btn"):
 
-    # Eski test verilerini temizle
+    # ___Eski test verilerini temizle
     st.session_state.pop("questions", None)
     st.session_state.pop("current_index", None)
 

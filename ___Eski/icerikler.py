@@ -2,8 +2,8 @@
 import streamlit as st
 
 # UTILS import
-import Eski.UTILS.supabaseFonksiyon as SpFonk
-import Eski.UTILS.text_utils as TxtFonk
+import ___Eski.UTILS.supabaseFonksiyon as SpFonk
+
 
 
 # YENİ SORU DÜZENLEME ALANINI DOLDUR

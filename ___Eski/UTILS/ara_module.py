@@ -1,7 +1,7 @@
 import streamlit as st
 
 # KÜTÜPHANELER
-import Eski.UTILS.text_utils as TxtFonk
+import ___Eski.UTILS.text_utils as TxtFonk
 
 # Veri Tabanından Çağırılanlar
 def DLA_Ana_Kategoriler():
