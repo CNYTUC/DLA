@@ -1,4 +1,8 @@
 import streamlit as st
+import global_kaynaklar.fonksiyonlar.sifre_kontrol as psw
+
+psw.run
+
 
 # SAYFA GENEL YAPISI
 # ===================================================================================
@@ -7,6 +11,7 @@ st.set_page_config(
     page_icon="🎤",
     layout="wide"
 )
+
 
 # NAVIGASYON
 # ===================================================================================
