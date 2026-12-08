@@ -37,6 +37,18 @@ with Yeni_Soru:
                 key="Yeni_Soru_Ana_Kategori_Radio",
             )
 
+        # Soru metni ve notlar için geniş bir alan
+        # ============================================================================================
+        if st.session_state.Yeni_Soru_Ana_Kategori_Radio == "PictureDescription":
+            st.session_state.Yeni_Soru_Soru_Metni = "Describe The Picture"
+        else:
+            with st.container(border=True, vertical_alignment="center", height="stretch"):
+                st.text_area(
+                    "Soru Metni",
+                    placeholder="Her satıra ayrı bir soru yazabilirsiniz.",
+                    height=100,
+                    key="Yeni_Soru_Metni",
+                    )
 
 
 
