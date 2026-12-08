@@ -24,7 +24,7 @@ def dla_ana_kategoriler():
 def dla_etiketleri_oku():
     response = (
         supabase
-        .table("Dla_Etiketler")
+        .table("DlaEtiketler")
         .select("id, Etiket")
         .order("id")
         .execute()
