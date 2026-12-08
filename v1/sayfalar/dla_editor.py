@@ -1,6 +1,11 @@
 # KUTUPHANELER
 import streamlit as st
-import v1.vt_yonetimi as vt
+import pandas as pd
+
+# SAYFALAR
+import v1.vt_yonetimi as c_vty
+import global_kaynaklar.fonksiyonlar.txt as c_txt
+import global_kaynaklar.fonksiyonlar.zaman as c_zaman
 
 # BAŞLIK
 # ============================================================================================
@@ -27,7 +32,7 @@ with Yeni_Soru:
         # ============================================================================================
         with st.container(border=True, vertical_alignment="center", height="stretch"):
             # DEĞİŞKENLER
-            Ana_kategoriler: list = vt.dla_ana_kategoriler()
+            Ana_kategoriler: list = c_vty.dla_ana_kategoriler()
 
             # Ana kategori seçimi
             st.radio(
@@ -50,7 +55,52 @@ with Yeni_Soru:
                     key="Yeni_Soru_Metni",
                     )
 
+        # Etiketler girişi
+        # ============================================================================================
+        if not st.session_state.Yeni_Soru_Ana_Kategori_Radio == "PictureDescription":
 
+            # DEĞİŞKENLER
+            # ETİKETLERİ OKU !!! "c_vty = vt_yonetimi.py DOSYASI"
+            Vt_Etiketler: pd.DataFrame = c_vty.dla_etiketleri_oku()
+
+            mevcut_etiketler_seti = set(Vt_Etiketler["Etiket"].dropna().unique())
+            with st.container(border=True, vertical_alignment="center", height="stretch"):
+
+                st.multiselect(
+                    "Etiketlerinizi seçin",
+                    options=mevcut_etiketler_seti,
+                    max_selections=20,
+                    accept_new_options=True,
+                    placeholder="Etiketlerinizi seçin !!!",
+                    key="Yeni_Soru_Etiketler_Multiselect",
+                )
+
+                # Önerme Yaz
+                Yeni_Soru_Etiketler = st.session_state.Yeni_Soru_Etiketler_Multiselect
+
+                if Yeni_Soru_Etiketler:
+                    st.success(c_txt.tr_to_en_lower(" ".join(Yeni_Soru_Etiketler)))
+
+        # Resim yolu girişi (yalnızca PictureDescription için)
+        # ============================================================================================
+        if st.session_state.Yeni_Soru_Ana_Kategori_Radio == "PictureDescription":
+            with st.container(border=True, vertical_alignment="center", height="stretch"):
+                st.text_input(
+                    "Resim Yolu",
+                    placeholder="Örnek: /images/question1.png",
+                    key="Yeni_Soru_Resim_Yolu_Input",
+                )
+
+        # Notlar alanı
+        # ============================================================================================
+
+        with st.container(border=True, vertical_alignment="center", height="stretch"):
+
+            st.text_area(
+                "Notlar (Opsiyonel)",
+                placeholder="Örnek: Bu soru tercihleri ölçmek için kullanılır.",
+                key="Yeni_Soru_Notlar_TextArea",
+            )
 
 
 
