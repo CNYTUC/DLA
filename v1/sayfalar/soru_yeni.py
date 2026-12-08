@@ -6,9 +6,7 @@ import streamlit as st
 st.markdown("""
     <style>
     .st-key-renkli_kutu {
-        background-color: #f0f2f6;
-        padding: 20px;
-        border-radius: 10px;
+        background-color: #ffffff;
     }
     </style>
 """, unsafe_allow_html=True)
