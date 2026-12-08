@@ -15,7 +15,7 @@ pages = {
     "MAIN": [
         st.Page("main.py", title="Main", icon="🏠"),
         # st.Page("try.py", title="try", icon="🧪"),
-        st.Page("#", title="try", icon="🧪"),
+        #st.Page("#", title="try", icon="🧪"),
 
     ],
     "DLA SINAVLARI": [
