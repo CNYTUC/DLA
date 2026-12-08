@@ -28,6 +28,9 @@ with Yeni_Soru:
     # ============================================================================================
     with st.container(border=True,vertical_alignment="center",height="stretch"):
 
+
+
+
         # Ana kategori seçimi
         # ============================================================================================
         with st.container(border=True, vertical_alignment="center", height="stretch"):
@@ -98,7 +101,7 @@ with Yeni_Soru:
 
             st.text_area(
                 "Notlar (Opsiyonel)",
-                placeholder="Örnek: Bu soru tercihleri ölçmek için kullanılır.",
+                placeholder="Örnek: Bu DLA sorusu tercihleri ölçmek için kullanılır.",
                 key="Yeni_Soru_Notlar_TextArea",
             )
 
@@ -114,7 +117,7 @@ with Yeni_Soru:
 with Mevcut_Soru:
     # ALT BAŞLIK BELİRLE
     # ============================================================================================
-    st.subheader(f"Soruları Düzenle ❓", divider="yellow")
+    st.subheader(f"Soruları Düzenle 📝", divider="red")
 
 # ============================================================================================
 # ============================================================================================
@@ -126,7 +129,7 @@ with Mevcut_Soru:
 with Etiketler:
     # ALT BAŞLIK BELİRLE
     # ============================================================================================
-    st.subheader(f"Etiketleri Düzenle ❓", divider="yellow")
+    st.subheader(f"Etiketleri Düzenle 📚", divider="rainbow")
 
 # ============================================================================================
 # ============================================================================================
