@@ -28,9 +28,6 @@ with Yeni_Soru:
     # ============================================================================================
     with st.container(border=True,vertical_alignment="center",height="stretch"):
 
-
-
-
         # Ana kategori seçimi
         # ============================================================================================
         with st.container(border=True, vertical_alignment="center", height="stretch"):
