@@ -1,6 +1,7 @@
+#app.py dosyasıyla bağlantılı.
+
 import streamlit as st
 import hmac
-
 
 def sifre_kontrol():
     if st.session_state.get("giris_yapildi", False):
