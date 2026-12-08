@@ -20,14 +20,14 @@ with Yeni_Soru:
 
 # MEVCUT SORU DUZENLEME
 # ============================================================================================
-with Yeni_Soru:
+with Mevcut_Soru:
     # ALT BAŞLIK BELİRLE
     # ============================================================================================
-    st.subheader(f"Yeni Soru Ekle ❓", divider="yellow")
+    st.subheader(f"Soruları Düzenle ❓", divider="yellow")
 
 # ETIKET EKLEME
 # ============================================================================================
-with Yeni_Soru:
+with Etiketler:
     # ALT BAŞLIK BELİRLE
     # ============================================================================================
-    st.subheader(f"Yeni Soru Ekle ❓", divider="yellow")
+    st.subheader(f"Etiketleri Düzenle ❓", divider="yellow")
