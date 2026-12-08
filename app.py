@@ -28,5 +28,5 @@ st.set_page_config(
 #============================================================================================
 
 # NAVIGASYON
-am.navigasyonOlustur()
+#am.navigasyonOlustur()
 
