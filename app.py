@@ -14,15 +14,14 @@ pages = {
 
     "MAIN": [
         st.Page("v1/main.py", title="Main", icon="🏠"),
-        st.Page("", title="try", icon="🧪"),
-        #st.Page("#", title="try", icon="🧪"),
+        #st.Page("", title="try", icon="🧪"),
 
     ],
     "DLA SINAVLARI": [
         # st.Page("ingilizce/general.py", title="General Test", icon="🎤"),
     ],
     "DLA EDİTÖRLERİ": [
-        # st.Page("pages/dla_1_kategoriler/dla_kategoriEditor.py", title="Kategori Editörü", icon="📚"),
+        st.Page("v1/sayfalar/dla_editor.py", title="Kategori Editörü", icon="📚"),
         # st.Page("pages/dla_2_sorular/dla_soru_editor.py", title="Soru Editörü", icon="📝"),
     ],
 }
