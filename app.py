@@ -13,7 +13,7 @@ import streamlit as st
 import pandas as pd
 
 # UTILS
-import UTILS.ara_module as am
+# import UTILS.ara_module as am
   
 
 #Sayfanın Genel Yapısı
