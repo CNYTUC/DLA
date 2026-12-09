@@ -4,8 +4,8 @@ import streamlit as st
 
 # Session States
 # State'leri sayfa başında mutlaka başlat
-from v1.session_states import init_states, kategori_guncelle
-init_states()
+import v1.session_states as ss
+ss.init_states_ys()
 
 
 # SAYFALAR
@@ -23,8 +23,10 @@ st.subheader(f"Yeni Soru Ekle ❓",divider="yellow")
 with st.container(border=True,vertical_alignment="center",height="stretch"):
 
     # Ana kategori seçimi
+    # Session Name: YS_secilen_kategori
     # ============================================================================================
     with st.container(border=True, vertical_alignment="center", height="stretch"):
+
         # DEĞİŞKENLER
         Ana_kategoriler: list = c_vty.dla_ana_kategoriler()
 
@@ -33,6 +35,65 @@ with st.container(border=True,vertical_alignment="center",height="stretch"):
             "Ana Kategori",
             options=Ana_kategoriler,
             horizontal=True,
-            key="Yeni_Soru_Ana_Kategori_Radio",
+            key="YS_secilen_kategori",
         )
 
+        # Soru metni ve notlar için geniş bir alan
+        # ============================================================================================
+        if st.session_state.YS_secilen_kategori == "PictureDescription":
+            st.session_state.YS_yeni_Soru_metin = "Describe The Picture"
+        else:
+            with st.container(border=True, vertical_alignment="center", height="stretch"):
+                st.text_area(
+                    "Soru Metni",
+                    placeholder="Her satıra ayrı bir soru yazabilirsiniz.",
+                    height=100,
+                    key="YS_yeni_Soru_metin",
+                    )
+
+        # Etiketler girişi
+        # ============================================================================================
+        if st.session_state.YS_secilen_kategori == "PictureDescription":
+
+            # DEĞİŞKENLER
+            # ETİKETLERİ OKU !!! "c_vty = vt_yonetimi.py DOSYASI"
+            Vt_Etiketler: pd.DataFrame = c_vty.dla_etiketleri_oku()
+
+            mevcut_etiketler_seti = set(Vt_Etiketler["Etiket"].dropna().unique())
+            with st.container(border=True, vertical_alignment="center", height="stretch"):
+
+                st.multiselect(
+                    "Etiketlerinizi seçin",
+                    options=mevcut_etiketler_seti,
+                    max_selections=20,
+                    accept_new_options=True,
+                    placeholder="Etiketlerinizi seçin !!!",
+                    key="YS_yeni_Soru_Etiketler",
+                )
+
+                # Önerme Yaz
+                Yeni_Soru_Etiketler = st.session_state.Yeni_Soru_Etiketler_Multiselect
+
+                if Yeni_Soru_Etiketler:
+                    st.success(c_txt.tr_to_en_lower(" ".join(Yeni_Soru_Etiketler)))
+
+        # Resim yolu girişi (yalnızca PictureDescription için)
+        # ============================================================================================
+        if st.session_state.YS_secilen_kategori == "PictureDescription":
+            with st.container(border=True, vertical_alignment="center", height="stretch"):
+                st.text_input(
+                    "Resim Yolu",
+                    placeholder="Örnek: /images/question1.png",
+                    key="YS_yeni_Soru_Resim_Yolu_Input",
+                )
+
+        # Notlar alanı
+        # ============================================================================================
+
+        with st.container(border=True, vertical_alignment="center", height="stretch"):
+
+            st.text_area(
+                "Notlar (Opsiyonel)",
+                placeholder="Örnek: Bu DLA sorusu tercihleri ölçmek için kullanılır.",
+                key="YS_yeni_Soru_Notlar_TextArea",
+            )
