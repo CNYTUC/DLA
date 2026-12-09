@@ -43,7 +43,7 @@ with st.container(border=True,vertical_alignment="center",height="stretch"):
     with st.container(border=True, vertical_alignment="center", height="stretch"):
         if st.session_state.YS_secilen_kategori == "PictureDescription":
             st.session_state.YS_yeni_Soru_metin = "Describe The Picture"
-            st.text(st.session_state.YS_yeni_Soru_metin)
+            st.text("Soru Metni: " + st.session_state.YS_yeni_Soru_metin)
         else:
             st.text_area(
                 "Soru Metni",
@@ -51,7 +51,7 @@ with st.container(border=True,vertical_alignment="center",height="stretch"):
                 height=100,
                 key="YS_yeni_Soru_metin", #st.session_state.YS_yeni_Soru_metin
                 )
-
+    
 
 
 
