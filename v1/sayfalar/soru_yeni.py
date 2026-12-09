@@ -80,19 +80,21 @@ with st.container(border=True,vertical_alignment="center",height="stretch"):
                 st.success(c_txt.tr_to_en_lower(" ".join(Yeni_Soru_Etiketler)))
 
 
-
-
-
-
-        # Resim yolu girişi (yalnızca PictureDescription için)
-        # ============================================================================================
+    # Resim yolu girişi (yalnızca PictureDescription için)
+    # ============================================================================================
+    with st.container(border=True, vertical_alignment="center", height="stretch"):
         if st.session_state.YS_secilen_kategori == "PictureDescription":
-            with st.container(border=True, vertical_alignment="center", height="stretch"):
-                st.text_input(
-                    "Resim Yolu",
-                    placeholder="Örnek: /images/question1.png",
-                    key="YS_yeni_Soru_Resim_Yolu_Input",
-                )
+            st.text_input(
+                "Resim Yolu",
+                placeholder="Örnek: /images/question1.png",
+                key="YS_yeni_Soru_Resim_Yolu",
+            )
+        else:
+            st.session_state.YS_yeni_Soru_Resim_Yolu = ""
+            st.text("'PictureDescription' kategorisi dışında resim yolu girişi yoktur.")
+
+
+
 
         # Notlar alanı
         # ============================================================================================
