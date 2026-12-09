@@ -51,36 +51,38 @@ with st.container(border=True,vertical_alignment="center",height="stretch"):
                 height=100,
                 key="YS_yeni_Soru_metin", #st.session_state.YS_yeni_Soru_metin
                 )
-    
 
-
-
-
-        # Etiketler girişi
-        # ============================================================================================
+    # Etiketler girişi
+    # ============================================================================================
+    with st.container(border=True, vertical_alignment="center", height="stretch"):
         if st.session_state.YS_secilen_kategori == "PictureDescription":
-
+            st.session_state.YS_yeni_Soru_Etiketler = []
+            st.text("'PictureDescription' kategorisinde etiket girişi yoktur.")
+        else:
             # DEĞİŞKENLER
             # ETİKETLERİ OKU !!! "c_vty = vt_yonetimi.py DOSYASI"
             Vt_Etiketler: pd.DataFrame = c_vty.dla_etiketleri_oku()
-
             mevcut_etiketler_seti = set(Vt_Etiketler["Etiket"].dropna().unique())
-            with st.container(border=True, vertical_alignment="center", height="stretch"):
 
-                st.multiselect(
-                    "Etiketlerinizi seçin",
-                    options=mevcut_etiketler_seti,
-                    max_selections=20,
-                    accept_new_options=True,
-                    placeholder="Etiketlerinizi seçin !!!",
-                    key="YS_yeni_Soru_Etiketler",
-                )
+            st.multiselect(
+                "Etiketlerinizi seçin",
+                options=mevcut_etiketler_seti,
+                max_selections=20,
+                accept_new_options=True,
+                placeholder="Etiketlerinizi seçin !!!",
+                key="YS_yeni_Soru_Etiketler",
+            )
 
-                # Önerme Yaz
-                Yeni_Soru_Etiketler = st.session_state.Yeni_Soru_Etiketler_Multiselect
+            # Önerme Yaz
+            Yeni_Soru_Etiketler = st.session_state.YS_yeni_Soru_Etiketler
 
-                if Yeni_Soru_Etiketler:
-                    st.success(c_txt.tr_to_en_lower(" ".join(Yeni_Soru_Etiketler)))
+            if Yeni_Soru_Etiketler:
+                st.success(c_txt.tr_to_en_lower(" ".join(Yeni_Soru_Etiketler)))
+
+
+
+
+
 
         # Resim yolu girişi (yalnızca PictureDescription için)
         # ============================================================================================
