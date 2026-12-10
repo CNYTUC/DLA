@@ -10,7 +10,6 @@ ss.init_states_ys()
 import v1.vt_yonetimi as c_vty
 
 
-
 # BAŞLIK --- ALT BAŞLIK BELİRLE
 # ============================================================================================
 st.header("YENİ SORU EDİTÖRÜ 🤠")
@@ -93,12 +92,12 @@ with st.container(border=True,vertical_alignment="center",height="stretch"):
             )
 
 
-        # Notlar alanı
-        # ============================================================================================
-        with st.container(border=True, vertical_alignment="center", height="stretch"):
+    # Notlar alanı
+    # ============================================================================================
+    with st.container(border=True, vertical_alignment="center", height="stretch"):
 
-            st.text_area(
-                "Notlar (Opsiyonel)",
-                placeholder="Örnek: Bu DLA sorusu tercihleri ölçmek için kullanılır.",
-                key="YS_yeni_Soru_Notlar_TextArea",
-            )
+        st.text_area(
+            "Notlar (Opsiyonel)",
+            placeholder="Örnek: Bu DLA sorusu tercihleri ölçmek için kullanılır.",
+            key="YS_yeni_Soru_Notlar_TextArea",
+        )
