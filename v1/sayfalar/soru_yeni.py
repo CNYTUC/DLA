@@ -83,7 +83,12 @@ with st.container(border=True,vertical_alignment="center",height="stretch"):
 
         if not st.session_state.YS_kategori == "PictureDescription":
             st.session_state.YS_Resim_Yolu = ""
-            st.text("'PictureDescription' kategorisi dışında resim yolu girişi yoktur.")
+
+            st.markdown(
+                ":orange-badge[⚠️ PictureDescription' kategorisi dışında resim yolu girişi yoktur.]"
+            )
+
+            #st.text("'PictureDescription' kategorisi dışında resim yolu girişi yoktur.")
         else:
             st.text_input(
                 "Resim Yolu",
