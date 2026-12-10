@@ -1,12 +1,10 @@
 # KUTUPHANELER
 import streamlit as st
 
-
 # Session States
 # State'leri sayfa başında mutlaka başlat
 import v1.session_states as ss
 ss.init_states_ys()
-
 
 # SAYFALAR
 import v1.vt_yonetimi as c_vty
@@ -35,28 +33,28 @@ with st.container(border=True,vertical_alignment="center",height="stretch"):
             "Ana Kategori",
             options=Ana_kategoriler,
             horizontal=True,
-            key="YS_secilen_kategori",
+            key="YS_kategori",
         )
 
     # Soru metni ve notlar için geniş bir alan
     # ============================================================================================
     with st.container(border=True, vertical_alignment="center", height="stretch"):
-        if st.session_state.YS_secilen_kategori == "PictureDescription":
-            st.session_state.YS_yeni_Soru_metin = "Describe The Picture"
-            st.text("Soru Metni: " + st.session_state.YS_yeni_Soru_metin)
+        if st.session_state.YS_kategori == "PictureDescription":
+            st.session_state.YS_metin = "Describe The Picture"
+            st.text("Soru Metni: " + st.session_state.YS_metin)
         else:
             st.text_area(
                 "Soru Metni",
                 placeholder="Her satıra ayrı bir soru yazabilirsiniz.",
                 height=100,
-                key="YS_yeni_Soru_metin", #st.session_state.YS_yeni_Soru_metin
+                key="YS_metin", #st.session_state.YS_metin
                 )
 
     # Etiketler girişi
     # ============================================================================================
     with st.container(border=True, vertical_alignment="center", height="stretch"):
-        if st.session_state.YS_secilen_kategori == "PictureDescription":
-            st.session_state.YS_yeni_Soru_Etiketler = []
+        if st.session_state.YS_kategori == "PictureDescription":
+            st.session_state.YS_Etiketler = []
             st.text("'PictureDescription' kategorisinde etiket girişi yoktur.")
         else:
             # DEĞİŞKENLER
@@ -70,35 +68,33 @@ with st.container(border=True,vertical_alignment="center",height="stretch"):
                 max_selections=20,
                 accept_new_options=True,
                 placeholder="Etiketlerinizi seçin !!!",
-                key="YS_yeni_Soru_Etiketler",
+                key="YS_Etiketler",
             )
 
             # Önerme Yaz
-            Yeni_Soru_Etiketler = st.session_state.YS_yeni_Soru_Etiketler
+            Yeni_Soru_Etiketler = st.session_state.YS_Etiketler
 
-            if Yeni_Soru_Etiketler:
-                st.success(c_txt.tr_to_en_lower(" ".join(Yeni_Soru_Etiketler)))
+            if YS_Etiketler:
+                st.success(c_txt.tr_to_en_lower(" ".join(YS_Etiketler)))
 
 
     # Resim yolu girişi (yalnızca PictureDescription için)
     # ============================================================================================
     with st.container(border=True, vertical_alignment="center", height="stretch"):
-        if st.session_state.YS_secilen_kategori == "PictureDescription":
+
+        if not st.session_state.YS_kategori == "PictureDescription":
+            st.session_state.YS_Resim_Yolu = ""
+            st.text("'PictureDescription' kategorisi dışında resim yolu girişi yoktur.")
+        else:
             st.text_input(
                 "Resim Yolu",
                 placeholder="Örnek: /images/question1.png",
-                key="YS_yeni_Soru_Resim_Yolu",
+                key="YS_Resim_Yolu",
             )
-        else:
-            st.session_state.YS_yeni_Soru_Resim_Yolu = ""
-            st.text("'PictureDescription' kategorisi dışında resim yolu girişi yoktur.")
-
-
 
 
         # Notlar alanı
         # ============================================================================================
-
         with st.container(border=True, vertical_alignment="center", height="stretch"):
 
             st.text_area(
