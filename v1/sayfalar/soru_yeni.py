@@ -104,7 +104,7 @@ with (st.container(border=True,vertical_alignment="center",height="stretch")):
         st.text_area(
             "Notlar (Opsiyonel)",
             placeholder="Örnek: Bu DLA sorusu tercihleri ölçmek için kullanılır.",
-            key="YS_yeni_Soru_Notlar_TextArea",
+            key="YS_Notlar",
         )
 
     # Kaydet butonu ve doğrulama
@@ -131,5 +131,43 @@ with (st.container(border=True,vertical_alignment="center",height="stretch")):
             st.warning(Mesaj, icon="⚠️")
             st.stop()
 
+        # Eski Sorularda Sınaması İçin gerekli
+        # 1. Mevcut soruları bir kez çek ve hız için bir "set" (küme) yapısına dönüştür
+        VeriTabaniSorular_doldur()
+        mevcut_sorular_seti = set(st.session_state.VT_Sorular_df["Soru"].dropna().unique())
+        df_sorular = st.session_state.VT_Sorular_df
+
         # KAYIT
         # ============================================================================================
+        # Yeni Soruların Metinleri
+        # ===========================================
+        for soru in st.session_state.YS_metin.splitlines():
+
+            # Soruyu formatla
+            Aktifsoru = ilk_harf_buyuk(tr_to_en_lower(soru.strip()))
+
+            # Soru boşsa
+            if Aktifsoru == "": continue
+
+            # Eğer soru mevcut sorularda yoksa;
+
+            if Aktifsoru not in mevcut_sorular_seti:
+
+                ekle_kategori = st.session_state.YS_kategori
+                ekle_soru = Aktifsoru
+                ekle_notlar = st.session_state.YS_Notlar
+                ekle_resim_yolu = st.session_state.YS_Resim_Yolu
+                ekle_son_cevap = ""
+                ekle_onerilen_cevap = ""
+
+                yeni_soru = dla_soru_ekle(
+                    ekle_kategori,
+                    ekle_soru,
+                    ekle_notlar,
+                    ekle_resim_yolu,
+                    ekle_son_cevap,
+                    ekle_onerilen_cevap
+                )
+
+                
+

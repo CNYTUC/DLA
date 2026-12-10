@@ -18,6 +18,23 @@ def dla_ana_kategoriler():
         "PictureDescription"
     ]
 
+# SORU FONKSIYONLARI
+def dla_soru_ekle(ekle_kategori, ekle_soru, ekle_notlar, ekle_resim_yolu,ekle_son_cevap,ekle_onerilen_cevap):
+    return (
+        supabase
+        .table("Dla_Sorular")
+        .insert({
+
+            "Kategori": ekle_kategori,
+            "Soru": ekle_soru,
+            "Notlar": ekle_notlar,
+            "ResimYolu": ekle_resim_yolu,
+            "SonCevap": ekle_son_cevap,
+            "SonOrnekCevap": ekle_onerilen_cevap
+        })
+        .execute()
+    )
+
 # ETİKET FONKSİYONLARI
 #############################################################################################
 

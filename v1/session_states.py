@@ -14,8 +14,8 @@ def init_states_ys():
     if "YS_Resim_Yolu" not in st.session_state:
         st.session_state.YS_Resim_Yolu = ""  # Varsayılan resim yolu
 
-    if "YS_yeni_Soru_Notlar" not in st.session_state:
-        st.session_state.YS_yeni_Soru_Notlar = ""  # Varsayılan notlar
+    if "YS_Notlar" not in st.session_state:
+        st.session_state.YS_Notlar = ""  # Varsayılan notlar
 
 
 

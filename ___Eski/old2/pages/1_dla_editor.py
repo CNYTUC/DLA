@@ -505,13 +505,12 @@ with tab3:
             Eklenen_secilen_soru_id_listesi: list = []
 
 
-            # Yeni Soruların Metnleri
+            # Yeni Soruların Metinleri
             # ===========================================
             for soru in st.session_state.YS_soru_metni.splitlines():
 
                 # Soruyu formatla
                 soru = ilk_harf_buyuk(tr_to_en_lower(soru.strip()))
-
 
                 # Soru boşsa
                 if soru == "": continue
