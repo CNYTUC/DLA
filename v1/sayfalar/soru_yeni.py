@@ -114,13 +114,13 @@ with (st.container(border=True,vertical_alignment="center",height="stretch")):
         # SINAMALAR
         # Soru metni yoksa
         if not st.session_state.YS_metin:
-            Mesaj: str = f"{st.session_state.YS_kategori} kategorisinde soru metni yazmalısınız."
+            Mesaj: str = f"Soru metni yazmalısınız."
             st.warning(Mesaj, icon="⚠️")
             st.stop()
 
         # Etiketler yoksa
         if not st.session_state.YS_Etiketler:
-            Mesaj: str = f"{st.session_state.YS_kategori} kategorisinde en az bir etiket seçmelisiniz."
+            Mesaj: str = f"En az bir etiket seçmelisiniz."
             st.warning(Mesaj, icon="⚠️")
             st.stop()
 
@@ -133,4 +133,3 @@ with (st.container(border=True,vertical_alignment="center",height="stretch")):
 
         # KAYIT
         # ============================================================================================
-        
