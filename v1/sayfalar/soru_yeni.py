@@ -17,7 +17,7 @@ st.subheader(f"Yeni Soru Ekle ❓",divider="yellow")
 
 # DIŞ CONTAINER OLUSTUR
 # ============================================================================================
-with st.container(border=True,vertical_alignment="center",height="stretch"):
+with (st.container(border=True,vertical_alignment="center",height="stretch")):
 
     # Ana kategori seçimi
     # Session Name: YS_secilen_kategori
@@ -85,7 +85,7 @@ with st.container(border=True,vertical_alignment="center",height="stretch"):
             st.session_state.YS_Resim_Yolu = ""
 
             st.markdown(
-                ":orange-badge[⚠️ 'PictureDescription' kategorisi dışında resim yolu girişi yoktur.]"
+                ":orange-badge[⚠️ 'PictureDescription' kategorisi dışında resim girişi yoktur.]"
             )
 
             #st.text("'PictureDescription' kategorisi dışında resim yolu girişi yoktur.")
@@ -106,3 +106,31 @@ with st.container(border=True,vertical_alignment="center",height="stretch"):
             placeholder="Örnek: Bu DLA sorusu tercihleri ölçmek için kullanılır.",
             key="YS_yeni_Soru_Notlar_TextArea",
         )
+
+    # Kaydet butonu ve doğrulama
+    # ============================================================================================
+    if st.button("Kaydet", key="YSK_kaydet_buton"):
+
+        # SINAMALAR
+        # Soru metni yoksa
+        if not st.session_state.YS_metin:
+            Mesaj: str = f"{st.session_state.YS_kategori} kategorisinde soru metni yazmalısınız."
+            st.warning(Mesaj, icon="⚠️")
+            st.stop()
+
+        # Etiketler yoksa
+        if not st.session_state.YS_Etiketler:
+            Mesaj: str = f"{st.session_state.YS_kategori} kategorisinde en az bir etiket seçmelisiniz."
+            st.warning(Mesaj, icon="⚠️")
+            st.stop()
+
+        # Resim yolu boşsa
+        if st.session_state.YS_kategori == "PictureDescription" and not st.session_state.YS_Resim_Yolu.split():
+            Mesaj: STR = f"{st.session_state.YS_kategori} kategorisinde resim yolu boş bırakılamaz."
+
+            st.warning(Mesaj, icon="⚠️")
+            st.stop()
+
+        # KAYIT
+        # ============================================================================================
+        
