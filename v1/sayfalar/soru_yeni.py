@@ -1,5 +1,6 @@
 # KUTUPHANELER
 import streamlit as st
+import pandas as pd
 
 # Session States
 # State'leri sayfa başında mutlaka başlat
@@ -169,5 +170,5 @@ with (st.container(border=True,vertical_alignment="center",height="stretch")):
                     ekle_onerilen_cevap
                 )
 
-                
+
 

@@ -18,7 +18,30 @@ def dla_ana_kategoriler():
         "PictureDescription"
     ]
 
+
 # SORU FONKSIYONLARI
+
+#Soruları Getir
+def dla_sorulari_getir(ana_kategori=None):
+
+    # Soruguyu başlat
+    query = supabase.table("Dla_Sorular").select("id, AnaKategori, Soru, ResimURL, Notlar")
+
+    # 2. Filtreleme (Eğer kategori "All" değilse ve boş değilse filtre ekle)
+    if ana_kategori and ana_kategori != "All":
+        query = query.eq("AnaKategori", ana_kategori)
+
+    # 3. Sıralama ve Çalıştırma
+    response = query.order("id").execute()
+
+    # 4. DataFrame Dönüşümü
+    if response.data:
+        return pd.DataFrame(response.data)
+    else:
+        # Kolon listesini virgülle ayrılmış tek string değil, liste olarak veriyoruz
+        return pd.DataFrame(columns=["id", "AnaKategori", "Soru", "ResimURL", "Notlar"])
+
+#Soru Ekle
 def dla_soru_ekle(ekle_kategori, ekle_soru, ekle_notlar, ekle_resim_yolu,ekle_son_cevap,ekle_onerilen_cevap):
     return (
         supabase
