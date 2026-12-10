@@ -8,7 +8,7 @@ ss.init_states_ys()
 
 # SAYFALAR
 import v1.vt_yonetimi as c_vty
-
+import global_kaynaklar.fonksiyonlar.txt as c_txt
 
 # BAŞLIK --- ALT BAŞLIK BELİRLE
 # ============================================================================================
