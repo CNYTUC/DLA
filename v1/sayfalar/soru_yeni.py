@@ -54,7 +54,10 @@ with st.container(border=True,vertical_alignment="center",height="stretch"):
     with st.container(border=True, vertical_alignment="center", height="stretch"):
         if st.session_state.YS_kategori == "PictureDescription":
             st.session_state.YS_Etiketler = []
-            st.text("'PictureDescription' kategorisinde etiket girişi yoktur.")
+            st.markdown(
+                ":orange-badge[⚠️ 'PictureDescription' kategorisinde etiket girişi yoktur.]"
+            )
+
         else:
             # DEĞİŞKENLER
             # ETİKETLERİ OKU !!! "c_vty = vt_yonetimi.py DOSYASI"
@@ -85,7 +88,7 @@ with st.container(border=True,vertical_alignment="center",height="stretch"):
             st.session_state.YS_Resim_Yolu = ""
 
             st.markdown(
-                ":orange-badge[⚠️ PictureDescription' kategorisi dışında resim yolu girişi yoktur.]"
+                ":orange-badge[⚠️ 'PictureDescription' kategorisi dışında resim yolu girişi yoktur.]"
             )
 
             #st.text("'PictureDescription' kategorisi dışında resim yolu girişi yoktur.")
