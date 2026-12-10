@@ -73,9 +73,6 @@ with st.container(border=True,vertical_alignment="center",height="stretch"):
                 key="YS_Etiketler",
             )
 
-            # Önerme Yaz
-            Yeni_Soru_Etiketler = st.session_state.YS_Etiketler
-
             if st.session_state.YS_Etiketler:
                 st.success(c_txt.tr_to_en_lower(" ".join(st.session_state.YS_Etiketler)))
 
